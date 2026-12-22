@@ -1,0 +1,33 @@
+name: Apply SEO cleanup 2026-12-22
+
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-cleanup-20261222.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply tested SEO cleanup
+        run: python3 tools/site-src/apply_seo_cleanup_20261222.py
+      - name: Commit and push
+        run: |
+          git config user.name "Pulse Generation UG"
+          git config user.email "pulsegenerationug@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "SEO: clean product links and remove account pages from sitemap"
+          git push origin HEAD:main
