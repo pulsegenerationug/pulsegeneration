@@ -362,7 +362,7 @@ if __name__ == "__main__":
     import json
     org = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "Organization", "name": "Pulse Generation UG",
-        "url": BASE, "logo": BASE + "/brand/pulse-logo-512.png", "founder": {"@type": "Person", "name": "Lwasa George"},
+        "url": BASE, "logo": BASE + "/brand/pulse-logo-512.png", "founder": {"@type": "Person", "@id": "https://pulsegenerationug.com/lwasa-george/#person", "name": "Lwasa George", "url": "https://pulsegenerationug.com/lwasa-george/"}, "owner": {"@id": "https://pulsegenerationug.com/lwasa-george/#person"},
         "email": "pulsegenerationug@gmail.com", "telephone": "+256700677555",
         "sameAs": [v[1] for v in SOCIAL.values()]}) + "</script>\n"
     def app_ld(name, cat, desc, path, os="Android, Windows, macOS"):
