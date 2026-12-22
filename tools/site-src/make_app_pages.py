@@ -125,7 +125,7 @@ def page(slug, a):
     plans = "\n".join(
         f'      <div class="plan{" pop" if n == "1 year" else ""} reveal">{"<span class=pop-tag>Best value</span>" if n == "1 year" else ""}<h3>{n}</h3><div class="price">{p} <small>UGX</small></div><p class="per">Per organisation · every computer & phone</p>'
         f'<ul><li>{{{{icon:check}}}}All modules, all users</li><li>{{{{icon:check}}}}Branches report to head office</li><li>{{{{icon:check}}}}Updates and support</li></ul>'
-        f'<a class="{"btn" if n == "1 year" else "btn btn-gray"}" href="/?product={a["name"].replace(" ", "%20")}#contact">Get {n.lower()}</a></div>'
+        f'<a class="{"btn" if n == "1 year" else "btn btn-gray"}" href="/#contact" data-product="{a["name"]}">Get {n.lower()}</a></div>'
         for n, p in a["prices"])
     faqs = "\n".join(f'      <details class="disc"><summary>{q}<span class="plus">{{{{icon:plus}}}}</span></summary><div class="disc-body"><p>{ans}</p></div></details>' for q, ans in a["faqs"])
     return f'''<section class="app-hero" aria-labelledby="app-title">
@@ -218,7 +218,7 @@ def page(slug, a):
     <div class="cta-band reveal-scale">
       <h2 class="title-1">Start your free 30 days.</h2>
       <p class="lead">Install today, or let us set up your network and train your team.</p>
-      <div class="hero-cta"><a class="btn btn-lg btn-white" href="#download">{{{{icon:download}}}}Download free</a><a class="btn btn-lg btn-glass" href="/?product={a["name"].replace(" ", "%20")}#contact">Request a demo</a></div>
+      <div class="hero-cta"><a class="btn btn-lg btn-white" href="#download">{{{{icon:download}}}}Download free</a><a class="btn btn-lg btn-glass" href="/#contact" data-product="{a["name"]}">Request a demo</a></div>
     </div>
   </div>
 </section>

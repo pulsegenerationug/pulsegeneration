@@ -25,6 +25,10 @@ PAGES = {"/": "index.html", "/pulsehmis/": "pulsehmis/index.html", "/pulselmis/"
          "/demo/": "demo/index.html", "/customers/": "customers/index.html", "/security/": "security/index.html",
          "/company/": "company/index.html", "/help/": "help/index.html", "/status/": "status/index.html",
          "/support/": "support/index.html", "/account/": "account/index.html"}
+# Utility/account screens stay out of the XML sitemap. The root /account/ URL is
+# also intentionally disallowed in robots.txt; localized copies are not useful
+# search landing pages. They remain reachable from the account icon in the nav.
+NO_SITEMAP = {"/account/"}
 
 SKIP = {"script", "style", "code", "kbd", "svg", "noscript", "time"}
 ATTRS = ("alt", "placeholder", "aria-label", "title")
@@ -173,7 +177,8 @@ def sitemap():
     p = SITE / "sitemap.xml"
     s = p.read_text(encoding="utf-8")
     s = re.sub(r"  <url><loc>%s/(%s)/[^<]*</loc>[^\n]*\n" % (re.escape(BASE), "|".join(LANGS)), "", s)
-    rows = "".join(f"  <url><loc>{BASE}/{l}{path}</loc><priority>0.5</priority></url>\n" for l in LANGS for path in PAGES)
+    rows = "".join(f"  <url><loc>{BASE}/{l}{path}</loc><priority>0.5</priority></url>\n" for l in LANGS for path in PAGES if path not in NO_SITEMAP)
+    s = re.sub(r"  <url><loc>%s/account/</loc>[^\n]*\n" % re.escape(BASE), "", s)
     p.write_text(s.replace("</urlset>", rows + "</urlset>"), encoding="utf-8", newline="\n")
 
 if __name__ == "__main__":

@@ -907,6 +907,14 @@
     });
   });
 
+  // Product choices are carried in data-product instead of ?product= URLs.
+  // This keeps every demo/contact link on its clean, canonical landing page.
+  $$("a[data-product]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { sessionStorage.setItem("pg_product", a.getAttribute("data-product") || ""); } catch (e) {}
+    });
+  });
+
   $$("[data-contact-form]").forEach(function (form) {
     var status = $(".form-status", form);
     var kind = form.getAttribute("data-kind-default") || "message";
@@ -915,7 +923,9 @@
     function syncKind() { demoOnly.forEach(function (el) { el.style.display = kind === "demo" ? "" : "none"; }); }
     if (seg) segmented(seg, function (v) { kind = v; syncKind(); });
     syncKind();
+    // Keep reading ?product= for old bookmarked links; new links use data-product.
     var pre = new URLSearchParams(location.search).get("product");
+    if (!pre) { try { pre = sessionStorage.getItem("pg_product"); } catch (e) {} }
     if (pre && form.product) form.product.value = pre;
     var ses = hubSession();
     if (ses && ses.user) {

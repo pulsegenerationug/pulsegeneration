@@ -247,7 +247,7 @@ def price_table():
     rows = "".join(
         f'<tr><th scope="row"><a href="{next(a[1] for a in APPS if a[0] == n)}">{n}</a><small>{scope}</small></th>'
         + "".join(f'<td data-label="{lab}"{" class=\"best\"" if i == 2 else ""}>UGX {v:,}</td>' for i, (lab, v) in enumerate(zip(("1 month", "6 months", "1 year", "Lifetime"), p)))
-        + f'<td><a class="btn btn-sm btn-gray" href="/demo/?product={n.replace(" ", "+")}">Demo</a></td></tr>'
+        + f'<td><a class="btn btn-sm btn-gray" href="/demo/" data-product="{n}">Demo</a></td></tr>'
         for n, scope, p in PRICES.values())
     return f'''<div class="table-scroll"><table class="price-table">
   <thead><tr><th scope="col">App</th><th scope="col">1 month</th><th scope="col">6 months</th><th scope="col" class="best">1 year <span class="price-tag-inline">Best value</span></th><th scope="col">Lifetime</th><th scope="col"><span class="sr-only">Demo</span></th></tr></thead>
@@ -280,7 +280,7 @@ def pricing(key):
       <p class="lead">One licence covers {scope}. Every computer and phone on your network is included. Pay by MTN or Airtel Mobile Money; the key activates by itself.</p></div>
     <div class="price-grid">{cards}</div>
     <div class="hero-cta center mt-24"><a class="btn btn-lg" href="/#downloads">{ICON["download"]}Start the free trial</a>
-      <a class="btn btn-lg btn-glass" href="/demo/?product={name.replace(" ", "+")}">{ICON["chat-fill"]}Book a free demo</a></div>
+      <a class="btn btn-lg btn-glass" href="/demo/" data-product="{name}">{ICON["chat-fill"]}Book a free demo</a></div>
   </div>
 </section>'''
 
@@ -344,7 +344,7 @@ def page(out, title, desc, path, body, active="", tab="home", body_class="", for
     html = (head(title, desc, path, image=image, force_dark=force_dark, extra=jsonld) +
             f'<body class="{body_class}">\n' + nav(active) + '<main id="main">\n' + body + '\n</main>\n' + footer() + tabbar(tab) +
             f'<a class="wa-float" href="https://wa.me/256700677555?text=Hello%20Pulse%20Generation%20UG" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{ICON["wa"]}</a>\n'
-            '<div class="toast-region" aria-live="polite"></div>\n<script src="/site/site.js?v=15" defer></script>\n</body>\n</html>\n')
+            '<div class="toast-region" aria-live="polite"></div>\n<script src="/site/site.js?v=16" defer></script>\n</body>\n</html>\n')
     # tiny template helpers inside bodies: {{icon:name}} and {{social:name}}
     html = re.sub(r"\{\{icon:([\w-]+)\}\}", lambda m: ICON[m.group(1)], html)
     html = re.sub(r"\{\{socials\}\}", lambda m: socials(), html)
